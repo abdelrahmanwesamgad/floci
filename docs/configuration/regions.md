@@ -78,11 +78,12 @@ See [Storage Modes](./storage.md) for persistence and restart behavior.
 - **Cloud Map integrations:** some CloudFormation, ECS service-discovery cleanup and HTTP API
   integration paths still use lookups without a Region. Regional Cloud Map API behavior does
   not establish isolation for all of those callers.
-- **Custom Region labels:** with `FLOCI_PARTITIONS_ALLOW_UNKNOWN_REGIONS=true`, services using
-  the shared regional storage view can interpret an unrecognized Region prefix as an older
-  unprefixed key. Default-Region listings and all-Region worker attribution can then include
-  custom-Region state. Published Regions and labels admitted by a published Region pattern
-  do not have this particular ambiguity.
+- **Custom Region data from before versioned regional storage:** services using the shared
+  regional storage view now keep custom Region labels in explicit scopes. Records an older Floci
+  stored under a custom label cannot be told apart from default-Region keys, so the upgrade
+  assigns them to the default Region. Map known custom-Region records with
+  `FLOCI_STORAGE_REGION_MIGRATION_FILE`; see
+  [Versioned regional datasets](./storage.md#versioned-regional-datasets).
 - **SQS targets in EventBridge and Pipes:** those delivery paths still pass the caller's Region
   to SQS. Cross-Region target routing is not complete.
 
